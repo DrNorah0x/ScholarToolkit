@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧰 حقيبة أدوات المبتعث | The Scholar Toolkit</title>
+    
+    <!-- Google Fonts: Tajawal for beautiful Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (via CDN) for rapid UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0A1B3F',     /* الأزرق الداكن  */
+                            gold: '#C9A65D',     /* الذهبي */
+                            light: '#F5F5F5',    /* لون خلفية فاتح */
+                            gray: '#5D7183',     /* رمادي مزرق  */
+                            dark: '#050D1F'      /* أزرق ليلي عميق */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f8fafc;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Card hover effects */
+        .tool-card {
+            transition: all 0.3s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Highlight text matching search */
+        .highlight {
+            background-color: #fef08a;
+            border-radius: 2px;
+            padding: 0 2px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased font-sans flex flex-col min-h-screen" style="background-color: #FAF9F6;">
+
+    <!-- Hero Section -->
+    <header class="bg-brand-navy text-white shadow-lg relative overflow-hidden border-b-4 border-brand-gold">
+        <!-- Abstract Background shapes -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full border-2 border-brand-gold opacity-10"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full border-2 border-brand-gray opacity-20"></div>
+        <div class="absolute top-1/2 left-1/4 w-32 h-32 rounded-full bg-brand-gold opacity-10 blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 py-16 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-white">حقيبة أدوات المبتعث</h1>
+            <div class="w-24 h-1 bg-brand-gold mx-auto mb-6 rounded-full"></div>
+            <p class="text-brand-light text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+                قائمة بأهم المنصات والأدوات التي تختصر عليك أشهراً من البحث العشوائي، مقسمة حسب احتياجك في مرحلة ما قبل الابتعاث.
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="mt-8 max-w-xl mx-auto relative text-brand-navy">
+                <input type="text" id="searchInput" placeholder="ابحث عن أداة، تخصص، أو كلمة مفتاحية..." 
+                    class="w-full pl-4 pr-12 py-3 rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-brand-gold transition duration-300 text-lg border-2 border-transparent focus:border-brand-gold">
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                    <i class="fas fa-search text-brand-gray text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation Menu -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <ul class="flex flex-wrap justify-center gap-2 py-3 md:gap-6 text-sm md:text-base font-semibold">
+                <li><a href="#cat-1" class="px-3 py-2 text-brand-gray hover:text-brand-navy hover:bg-brand-gold/10 rounded-lg transition"><i class="fas fa-compass ml-1 text-brand-gold"></i> البوصلة الأكاديمية</a></li>
+                <li><a href="#cat-2" class="px-3 py-2 text-brand-gray hover:text-brand-navy hover:bg-brand-gold/10 rounded-lg transition"><i class="fas fa-chart-line ml-1 text-brand-gold"></i> لغة الأرقام</a></li>
+                <li><a href="#cat-3" class="px-3 py-2 text-brand-gray hover:text-brand-navy hover:bg-brand-gold/10 rounded-lg transition"><i class="fas fa-home ml-1 text-brand-gold"></i> صناعة عش الغربة</a></li>
+                <li><a href="#cat-4" class="px-3 py-2 text-brand-gray hover:text-brand-navy hover:bg-brand-gold/10 rounded-lg transition"><i class="fas fa-users ml-1 text-brand-gold"></i> التمهيد الناعم</a></li>
+                <li><a href="#cat-5" class="px-3 py-2 text-brand-gray hover:text-brand-navy hover:bg-brand-gold/10 rounded-lg transition"><i class="fas fa-pen-nib ml-1 text-brand-gold"></i> صناعة المعرفة</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-10">
+
+        <!-- Category 1 -->
+        <section id="cat-1" class="mb-16 category-section">
+            <div class="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
+                <div class="bg-brand-navy text-brand-gold w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md border border-brand-gold/30">1️⃣</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy">أدوات البحث عن المشرف والموضوع <span class="text-brand-gold text-xl md:text-2xl block md:inline mt-1 md:mt-0">(البوصلة الأكاديمية)</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tool Card 1 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <img src="https://logo.clearbit.com/findaphd.com" onerror="this.src='https://via.placeholder.com/48/0A1B3F/C9A65D?text=F'" class="w-12 h-12 rounded-lg object-contain bg-gray-50 p-1 border border-gray-100" alt="FindAPhD">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">FindAPhD.com</h3>
+                            <span class="text-xs font-semibold bg-brand-gray/10 text-brand-navy px-2 py-1 rounded-full border border-brand-gray/20 mt-1 inline-block">بريطانيا وأوروبا</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        محرك بحث ممتاز للبحث عن مشاريع دكتوراه جاهزة . (يختصر عليك كتابة Proposal من الصفر إذا وجدت مشروعاً يطابق شغفك).
+                    </p>
+                    <a href="https://www.findaphd.com/" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+
+                <!-- Tool Card 2 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fa-brands fa-google"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">Google Scholar Profile</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 desc">
+                        لا تبحث عن اسم الجامعة فقط، ابحث عن اسم المشرف المحتمل هنا.
+                    </p>
+                    <div class="bg-[#FDFBF7] border-r-4 border-brand-gold p-3 rounded-l-lg mb-4 text-sm text-brand-navy shadow-sm tip">
+                        <i class="fas fa-lightbulb text-brand-gold ml-1"></i> <strong>نصيحة ذهبية:</strong> انظر إلى تاريخ آخر أبحاثه؛ هل هو نشط بحثياً؟ هل ينشر مع طلابه؟ (هذا يعطيك مؤشراً عن تعاونه).
+                    </div>
+                    <a href="https://scholar.google.com/" target="_blank" class="mt-auto w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+
+                <!-- Tool Card 3 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">X (Twitter)</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        الكثير من الباحثين (خاصة في التخصصات التقنية والعلمية) يعلنون عن شواغر الدكتوراه عبر منصة X قبل نشرها رسمياً. 
+                        <br><br>
+                        ابحث بهاشتاق <span class="bg-brand-gray/10 text-brand-navy px-1 rounded dir-ltr inline-block border border-brand-gray/20">#PhDPosition</span> أو <span class="bg-brand-gray/10 text-brand-navy px-1 rounded dir-ltr inline-block border border-brand-gray/20">#PhDOpenings</span>.
+                    </p>
+                    <a href="https://x.com/search?q=%23PhDPosition%20OR%20%23PhDOpenings&src=typed_query" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">بحث في X <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 2 -->
+        <section id="cat-2" class="mb-16 category-section">
+            <div class="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
+                <div class="bg-brand-navy text-brand-gold w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md border border-brand-gold/30">2️⃣</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy">أدوات تقييم الجامعات والتخصص <span class="text-brand-gold text-xl md:text-2xl block md:inline mt-1 md:mt-0">(لغة الأرقام)</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tool Card 4 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-xl font-bold flex-shrink-0 border border-brand-gold/30">
+                            QS
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">QS World University Rankings by Subject</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        لا تنظر للتصنيف العام للجامعة فقط. استخدم فلتر (By Subject) لترى قوة الجامعة في تخصصك الدقيق.
+                    </p>
+                    <a href="https://www.topuniversities.com/subject-rankings" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+
+                <!-- Tool Card 5 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-lg font-bold flex-shrink-0 border border-brand-gold/30">
+                            CSR
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">CSRankings.org</h3>
+                            <span class="text-xs font-semibold bg-brand-gray/10 text-brand-navy px-2 py-1 rounded-full border border-brand-gray/20 mt-1 inline-block">علوم الحاسب والتخصصات التقنية</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        هو تصنيف مبني على "المقاييس" (Metrics) لبرامج علوم الحاسب بناءً على المنشورات في أقوى المؤتمرات، وهو أدق بكثير من التصنيفات العامة للتخصصات التقنية. (ابحث عن الموازي له في تخصصك).
+                    </p>
+                    <a href="https://csrankings.org/" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 3 -->
+        <section id="cat-3" class="mb-16 category-section">
+            <div class="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
+                <div class="bg-brand-navy text-brand-gold w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md border border-brand-gold/30">3️⃣</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy">أدوات الاستقرار والبيئة <span class="text-brand-gold text-xl md:text-2xl block md:inline mt-1 md:mt-0">(صناعة عش الغربة)</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+                <!-- Tool Card 6 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">Numbeo.com</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        موقع مهم جداً! يقارن لك "تكلفة المعيشة" (Cost of Living) بين مدينتك الحالية والمدينة التي ستبتعث إليها. يعطيك أسعار السكن، المواصلات، القهوة، والفواتير لتخطط ميزانيتك بواقعية.
+                    </p>
+                    <a href="https://www.numbeo.com/cost-of-living/" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+
+                <!-- Tool Card 7 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fas fa-house-chimney"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">Rightmove & Zoopla</h3>
+                            <span class="text-xs font-semibold bg-brand-gray/10 text-brand-navy px-2 py-1 rounded-full border border-brand-gray/20 mt-1 inline-block">بريطانيا</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 desc">
+                        أفضل محركات البحث عن السكن في المملكة المتحدة.
+                    </p>
+                    <div class="bg-[#FDFBF7] border-r-4 border-brand-gold p-3 rounded-l-lg mb-4 text-sm text-brand-navy shadow-sm tip">
+                        <i class="fas fa-lightbulb text-brand-gold ml-1"></i> <strong>نصيحة ذهبية:</strong> استخدم ميزة (Draw a search) وارسم دائرة حول الحرم الجامعي لترى الخيارات المتاحة ومسافة المشي.
+                    </div>
+                    <div class="mt-auto grid grid-cols-2 gap-2">
+                        <a href="https://www.rightmove.co.uk/" target="_blank" class="text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2 rounded-xl transition duration-300 shadow-sm text-sm">Rightmove</a>
+                        <a href="https://www.zoopla.co.uk/" target="_blank" class="text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2 rounded-xl transition duration-300 shadow-sm text-sm">Zoopla</a>
+                    </div>
+                </div>
+
+                <!-- Tool Card 8 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">SpareRoom</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        ممتاز جداً للمبتعث الأعزب الذي يبحث عن سكن مشترك (Studio أو En-suite) لتقليل التكاليف والاندماج مع مبتعثين أو أجانب.
+                    </p>
+                    <a href="https://www.spareroom.co.uk/" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+
+                <!-- Tool Card 9 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fas fa-building-user"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">Zillow</h3>
+                            <span class="text-xs font-semibold bg-brand-gray/10 text-brand-navy px-2 py-1 rounded-full border border-brand-gray/20 mt-1 inline-block">الولايات المتحدة الأمريكية</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        الموقع للبحث عن سكن إذا كانت وجهتك هي الولايات المتحدة الأمريكية. يوفر خيارات واسعة للإيجار.
+                    </p>
+                    <a href="https://www.zillow.com/" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 4 -->
+        <section id="cat-4" class="mb-16 category-section">
+            <div class="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
+                <div class="bg-brand-navy text-brand-gold w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md border border-brand-gold/30">4️⃣</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy">أدوات التواصل والشبكات <span class="text-brand-gold text-xl md:text-2xl block md:inline mt-1 md:mt-0">(التمهيد الناعم)</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tool Card 10 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">حسابات الأندية الطلابية السعودية</h3>
+                            <span class="text-xs font-semibold bg-brand-gray/10 text-brand-navy px-2 py-1 rounded-full border border-brand-gray/20 mt-1 inline-block"><i class="fa-brands fa-x-twitter"></i> منصة X</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        قبل أن تختار المدينة، ابحث عن "النادي السعودي في مدينة كذا". تواصل معهم، هم الكنز الحقيقي لمعرفة أفضل الأحياء للسكن، وحضانات الأطفال، ومدى أمان المدينة.
+                    </p>
+                    <a href="https://x.com/search?q=%22النادي%20السعودي%22&src=typed_query" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">البحث في X <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+
+                <!-- Tool Card 11 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-3xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">LinkedIn</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 desc">
+                        ابحث عن طلاب دكتوراه حاليين (أو خريجين) تحت إشراف الدكتور الذي تستهدفه. أرسل لهم رسالة لطيفة:
+                        <br>
+                        <em class="bg-gray-50 border-r-2 border-brand-gold p-2 block mt-2 text-brand-navy italic rounded-l-sm">"أنا أفكر في التقديم مع د. فلان، كيف تصف أسلوبه في الإشراف؟"</em>
+                    </p>
+                    <div class="bg-[#FDFBF7] border-r-4 border-brand-gold p-3 rounded-l-lg mb-4 text-sm text-brand-navy shadow-sm tip">
+                        <i class="fas fa-star text-brand-gold ml-1"></i> الإجابات التي ستصلك ستوفر عليك سنوات من المعاناة!
+                    </div>
+                    <a href="https://www.linkedin.com/" target="_blank" class="mt-auto w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 5 -->
+        <section id="cat-5" class="mb-16 category-section">
+            <div class="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
+                <div class="bg-brand-navy text-brand-gold w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-md border border-brand-gold/30">5️⃣</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy">أدوات التحليل والكتابة الأكاديمية <span class="text-brand-gold text-xl md:text-2xl block md:inline mt-1 md:mt-0">(صناعة المعرفة)</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tool Card 12 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fas fa-chart-column"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">Laerd Statistics</h3>
+                            <span class="text-xs font-semibold bg-brand-gray/10 text-brand-navy px-2 py-1 rounded-full border border-brand-gray/20 mt-1 inline-block">التحليل الإحصائي</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 flex-grow desc">
+                        دليلك الشامل خطوة بخطوة لإجراء التحليلات الإحصائية. منقذ حقيقي للباحثين لاختيار الاختبار الإحصائي المناسب وتفسير نتائجه بشكل أكاديمي دقيق.
+                    </p>
+                    <a href="https://statistics.laerd.com/" target="_blank" class="w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+
+                <!-- Tool Card 13 -->
+                <div class="tool-card bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-brand-gold/50 p-6 flex flex-col h-full search-item">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-brand-navy text-brand-gold flex items-center justify-center text-2xl flex-shrink-0 border border-brand-gold/30">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-navy title">Overleaf (LaTeX)</h3>
+                            <span class="text-xs font-semibold bg-brand-gray/10 text-brand-navy px-2 py-1 rounded-full border border-brand-gray/20 mt-1 inline-block">الكتابة والتنسيق الأكاديمي</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 desc">
+                        منصة سحابية لكتابة الأبحاث والرسائل العلمية باستخدام لغة LaTeX. توفر قوالب جاهزة (Templates) لمعظم الجامعات والمجلات، وتريحك من عناء تنسيق المراجع.
+                    </p>
+                    <div class="bg-[#FDFBF7] border-r-4 border-brand-gold p-3 rounded-l-lg mb-4 text-sm text-brand-navy shadow-sm tip">
+                        <i class="fas fa-lightbulb text-brand-gold ml-1"></i> <strong>نصيحة ذهبية:</strong> أداة لا غنى عنها للباحثين خاصة في التخصصات العلمية والتقنية (STEM) لاحترافيتها العالية في صياغة المعادلات والخوارزميات.
+                    </div>
+                    <a href="https://www.overleaf.com/" target="_blank" class="mt-auto w-full text-center bg-brand-navy hover:bg-brand-gold text-white font-semibold py-2.5 rounded-xl transition duration-300 shadow-sm">زيارة المنصة <i class="fas fa-external-link-alt text-sm mr-1"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- No Results State -->
+        <div id="noResults" class="hidden text-center py-16">
+            <div class="text-6xl mb-4 text-brand-gold">🔍</div>
+            <h3 class="text-2xl font-bold text-brand-navy mb-2">لم يتم العثور على نتائج</h3>
+            <p class="text-slate-500">جرب البحث بكلمات مفتاحية أخرى مثل "سكن"، "جامعات"، أو "بحث".</p>
+            <button onclick="document.getElementById('searchInput').value=''; document.getElementById('searchInput').dispatchEvent(new Event('input'));" class="mt-4 px-6 py-2 bg-brand-navy text-white rounded-lg hover:bg-brand-gold transition shadow-sm border border-brand-gold/30">مسح البحث</button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-8 text-center border-t-4 border-brand-gold">
+        <div class="container mx-auto px-4">
+            <p class="mb-2 text-brand-light">صُنعت لتسهيل رحلة المبتعث <i class="fas fa-graduation-cap ml-1 text-brand-gold"></i></p>
+            <p class="text-sm text-brand-gray">Dr Norah Alotaibi &copy; <span id="year"></span></p>
+        </div>
+    </footer>
+
+    <!-- Interactive Search Script -->
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const items = document.querySelectorAll('.search-item');
+        const sections = document.querySelectorAll('.category-section');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const title = item.querySelector('.title').innerText.toLowerCase();
+                const desc = item.querySelector('.desc').innerText.toLowerCase();
+                const tip = item.querySelector('.tip') ? item.querySelector('.tip').innerText.toLowerCase() : '';
+                
+                const combinedText = title + " " + desc + " " + tip;
+
+                if (combinedText.includes(term)) {
+                    item.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Hide/Show sections based on visible items inside them
+            sections.forEach(section => {
+                const visibleItemsInSection = section.querySelectorAll('.search-item[style="display: flex;"], .search-item:not([style*="display: none"])');
+                if (visibleItemsInSection.length === 0 && term !== '') {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+
+            // Show No Results message if needed
+            if (visibleCount === 0 && term !== '') {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
